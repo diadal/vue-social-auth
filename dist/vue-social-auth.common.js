@@ -1,5 +1,5 @@
 /*!
- * vue-social-auth v0.0.1
+ * vue-social-auth v0.0.2
  * https://github.com/diadal/vue-social-auth
  * Released under the MIT License.
  */
@@ -8,7 +8,6 @@
 
 if (typeof Object.assign != 'function') {
   Object.assign = function(target, varArgs) {
-    'use strict';
     var arguments$1 = arguments;
 
     if (target == null) {
@@ -43,15 +42,9 @@ function isUndefined(value) {
   return typeof value === 'undefined'
 }
 
-
-
-
-
 function isString(value) {
   return typeof value === 'string'
 }
-
-
 
 function isFunction(value) {
   return typeof value === 'function'
@@ -78,7 +71,6 @@ function objectExtend(a, b) {
 
   return a;
 }
-
 /**
  * Assemble url from two segments
  * 
@@ -143,16 +135,6 @@ function parseQueryString(str) {
   return obj;
 }
 
-/**
- * Decode base64 string
- * @author Sahat Yalkabov <https://github.com/sahat>
- * @copyright Method taken from https://github.com/sahat/satellizer
- * 
- * @param  {String} str base64 encoded string
- * @return {Object}
- */
-
-
 function parseCookies(str) {
   if (str.length === 0) { return {}; }
   var parsed = {};
@@ -167,7 +149,6 @@ function parseCookies(str) {
   });
   return parsed;
 }
-
 function formatOptions(options) {
   var path = options.path;
   var domain = options.domain;
@@ -184,7 +165,6 @@ function formatOptions(options) {
       ? '' : ';secure'
   ].join('');
 }
-
 function formatCookie(key, value, options) {
   return [
     encodeURIComponent(key),
@@ -653,23 +633,23 @@ CookieStorage.prototype._setCookie = function _setCookie (cookie) {
   document.cookie = cookie;
 };
 
-var LocalStorage = function LocalStorage(namespace) {
+var LocalStorage$1 = function LocalStorage(namespace) {
   this.namespace = namespace || null;
 };
 
-LocalStorage.prototype.setItem = function setItem (key, value) {
+LocalStorage$1.prototype.setItem = function setItem (key, value) {
   window.localStorage.setItem(this._getStorageKey(key), value);
 };
 
-LocalStorage.prototype.getItem = function getItem (key) {
+LocalStorage$1.prototype.getItem = function getItem (key) {
   return window.localStorage.getItem(this._getStorageKey(key))
 };
 
-LocalStorage.prototype.removeItem = function removeItem (key) {
+LocalStorage$1.prototype.removeItem = function removeItem (key) {
   window.localStorage.removeItem(this._getStorageKey(key));
 };
 
-LocalStorage.prototype._getStorageKey = function _getStorageKey (key) {
+LocalStorage$1.prototype._getStorageKey = function _getStorageKey (key) {
   if (this.namespace) {
     return [this.namespace, key].join('.')
   }
@@ -700,23 +680,23 @@ MemoryStorage.prototype._getStorageKey = function _getStorageKey (key) {
   return key;
 };
 
-var LocalStorage$2 = function LocalStorage(namespace) {
+var LocalStorage = function LocalStorage(namespace) {
   this.namespace = namespace || null;
 };
 
-LocalStorage$2.prototype.setItem = function setItem (key, value) {
+LocalStorage.prototype.setItem = function setItem (key, value) {
   window.sessionStorage.setItem(this._getStorageKey(key), value);
 };
 
-LocalStorage$2.prototype.getItem = function getItem (key) {
+LocalStorage.prototype.getItem = function getItem (key) {
   return window.sessionStorage.getItem(this._getStorageKey(key))
 };
 
-LocalStorage$2.prototype.removeItem = function removeItem (key) {
+LocalStorage.prototype.removeItem = function removeItem (key) {
   window.sessionStorage.removeItem(this._getStorageKey(key));
 };
 
-LocalStorage$2.prototype._getStorageKey = function _getStorageKey (key) {
+LocalStorage.prototype._getStorageKey = function _getStorageKey (key) {
   if (this.namespace) {
     return [this.namespace, key].join('.')
   }
@@ -729,15 +709,15 @@ function StorageFactory(options) {
       try {
         window.localStorage.setItem('testKey', 'test');
         window.localStorage.removeItem('testKey');
-        return new LocalStorage(options.storageNamespace)
+        return new LocalStorage$1(options.storageNamespace)
       } catch(e) {}
 
     case 'sessionStorage':
       try {
         window.sessionStorage.setItem('testKey', 'test');
         window.sessionStorage.removeItem('testKey');
-        return new LocalStorage$2(options.storageNamespace)
-      } catch (e) {}
+        return new LocalStorage(options.storageNamespace)
+      } catch (e$1) {}
       
     case 'cookieStorage':
       return new CookieStorage(options.cookieStorage);
@@ -745,7 +725,6 @@ function StorageFactory(options) {
     case 'memoryStorage': 
     default:
       return new MemoryStorage(options.storageNamespace)
-      break;
   }
 }
 
@@ -781,7 +760,7 @@ OAuthPopup.prototype.open = function open (redirectUri, skipPooling) {
 };
 
 OAuthPopup.prototype.pooling = function pooling (redirectUri) {
-    var this$1 = this;
+    var this$1$1 = this;
 
   return new Promise$1(function (resolve, reject) {
     var redirectUriParser = document.createElement('a');
@@ -789,19 +768,19 @@ OAuthPopup.prototype.pooling = function pooling (redirectUri) {
     var redirectUriPath = getFullUrlPath(redirectUriParser);
 
     var poolingInterval = setInterval(function () {
-      if (!this$1.popup || this$1.popup.closed || this$1.popup.closed === undefined) {
+      if (!this$1$1.popup || this$1$1.popup.closed || this$1$1.popup.closed === undefined) {
         clearInterval(poolingInterval);
         poolingInterval = null;
         reject(new Error('Auth popup window closed'));
       }
 
       try {
-        var popupWindowPath = getFullUrlPath(this$1.popup.location);
+        var popupWindowPath = getFullUrlPath(this$1$1.popup.location);
 
         if (popupWindowPath === redirectUriPath) {
-          if (this$1.popup.location.search || this$1.popup.location.hash) {
-            var query = parseQueryString(this$1.popup.location.search.substring(1).replace(/\/$/, ''));
-            var hash = parseQueryString(this$1.popup.location.hash.substring(1).replace(/[\/$]/, ''));
+          if (this$1$1.popup.location.search || this$1$1.popup.location.hash) {
+            var query = parseQueryString(this$1$1.popup.location.search.substring(1).replace(/\/$/, ''));
+            var hash = parseQueryString(this$1$1.popup.location.hash.substring(1).replace(/[\/$]/, ''));
             var params = objectExtend({}, query);
             params = objectExtend(params, hash);
 
@@ -816,7 +795,7 @@ OAuthPopup.prototype.pooling = function pooling (redirectUri) {
 
           clearInterval(poolingInterval);
           poolingInterval = null;
-          this$1.popup.close();
+          this$1$1.popup.close();
         }
       } catch(e) {
         // Ignore DOMException: Blocked a frame with origin from accessing a cross-origin frame.
@@ -826,18 +805,16 @@ OAuthPopup.prototype.pooling = function pooling (redirectUri) {
 };
 
 OAuthPopup.prototype._stringifyOptions = function _stringifyOptions () {
-    var this$1 = this;
-
   var options = [];
-  for (var optionKey in this$1.popupOptions) {
-    if (!isUndefined(this$1.popupOptions[optionKey])) {
-      options.push((optionKey + "=" + (this$1.popupOptions[optionKey])));
+  for (var optionKey in this.popupOptions) {
+    if (!isUndefined(this.popupOptions[optionKey])) {
+      options.push((optionKey + "=" + (this.popupOptions[optionKey])));
     }
   }
   return options.join(',')
 };
 
-var defaultProviderConfig = {
+var defaultProviderConfig$1 = {
   name: null,
   url: null,
   authorizationEndpoint: null,
@@ -854,7 +831,7 @@ var defaultProviderConfig = {
 var OAuth = function OAuth($http, storage, providerConfig, options) {
   this.$http = $http;
   this.storage = storage;
-  this.providerConfig = objectExtend({}, defaultProviderConfig);
+  this.providerConfig = objectExtend({}, defaultProviderConfig$1);
   this.providerConfig = objectExtend(this.providerConfig, providerConfig);
   this.options = options;
 };
@@ -865,7 +842,7 @@ var OAuth = function OAuth($http, storage, providerConfig, options) {
  * @return {Promise}
  */
 OAuth.prototype.init = function init (userData) {
-    var this$1 = this;
+    var this$1$1 = this;
 
   this.oauthPopup = new OAuthPopup('about:blank', this.providerConfig.name, this.providerConfig.popupOptions);
 
@@ -874,8 +851,8 @@ OAuth.prototype.init = function init (userData) {
   }
 
   return this.getRequestToken().then(function (response) {
-    return this$1.openPopup(response).then(function (popupResponse) {
-      return this$1.exchangeForToken(popupResponse, userData)
+    return this$1$1.openPopup(response).then(function (popupResponse) {
+      return this$1$1.exchangeForToken(popupResponse, userData)
     })
   })
 };
@@ -948,7 +925,7 @@ OAuth.prototype.buildQueryString = function buildQueryString (params) {
  * Default provider configuration
  * @type {Object}
  */
-var defaultProviderConfig$1 = {
+var defaultProviderConfig = {
   name: null,
   url: null,
   clientId: null,
@@ -973,13 +950,13 @@ var defaultProviderConfig$1 = {
 var OAuth2 = function OAuth2($http, storage, providerConfig, options) {
   this.$http = $http;
   this.storage = storage;
-  this.providerConfig = objectExtend({}, defaultProviderConfig$1);
+  this.providerConfig = objectExtend({}, defaultProviderConfig);
   this.providerConfig = objectExtend(this.providerConfig, providerConfig);
   this.options = options;
 };
 
 OAuth2.prototype.init = function init (userData) {
-    var this$1 = this;
+    var this$1$1 = this;
 
   var stateName = this.providerConfig.name + '_state';
   if (isFunction(this.providerConfig.state)) {
@@ -993,16 +970,16 @@ OAuth2.prototype.init = function init (userData) {
   this.oauthPopup = new OAuthPopup(url, this.providerConfig.name, this.providerConfig.popupOptions);
     
   return new Promise(function (resolve, reject) {
-    this$1.oauthPopup.open(this$1.providerConfig.redirectUri).then(function (response) {
-      if (this$1.providerConfig.responseType === 'code' || !this$1.providerConfig.url) {
+    this$1$1.oauthPopup.open(this$1$1.providerConfig.redirectUri).then(function (response) {
+      if (this$1$1.providerConfig.responseType === 'code' || !this$1$1.providerConfig.url) {
         return resolve(response)
       }
 
-      if (response.state && response.state !== this$1.storage.getItem(stateName)) {
+      if (response.state && response.state !== this$1$1.storage.getItem(stateName)) {
         return reject(new Error('State parameter value does not match original OAuth request state value'))
       }
 
-      resolve(this$1.exchangeForToken(response, userData));
+      resolve(this$1$1.exchangeForToken(response, userData));
     }).catch(function (err) {
       reject(err);
     });
@@ -1019,22 +996,20 @@ OAuth2.prototype.init = function init (userData) {
  * @return {[type]}        [description]
  */
 OAuth2.prototype.exchangeForToken = function exchangeForToken (oauth, userData) {
-    var this$1 = this;
-
   var payload = objectExtend({}, userData);
 
-  for (var key in defaultProviderConfig$1.responseParams) {
-    var value = defaultProviderConfig$1[key];
+  for (var key in defaultProviderConfig.responseParams) {
+    defaultProviderConfig[key];
 
     switch(key) {
       case 'code':
         payload[key] = oauth.code;
         break
       case 'clientId':
-        payload[key] = this$1.providerConfig.clientId;
+        payload[key] = this.providerConfig.clientId;
         break
       case 'redirectUri':
-        payload[key] = this$1.providerConfig.redirectUri;
+        payload[key] = this.providerConfig.redirectUri;
         break
       default:
         payload[key] = oauth[key];
@@ -1065,29 +1040,29 @@ OAuth2.prototype.exchangeForToken = function exchangeForToken (oauth, userData) 
  * @return {String}
  */
 OAuth2.prototype._stringifyRequestParams = function _stringifyRequestParams () {
-    var this$1 = this;
+    var this$1$1 = this;
 
   var keyValuePairs = [];
   var paramCategories = ['defaultUrlParams', 'requiredUrlParams', 'optionalUrlParams'];
 
   paramCategories.forEach(function (categoryName) {
-    if (!this$1.providerConfig[categoryName]) { return }
-    if (!Array.isArray(this$1.providerConfig[categoryName])) { return }
+    if (!this$1$1.providerConfig[categoryName]) { return }
+    if (!Array.isArray(this$1$1.providerConfig[categoryName])) { return }
 
-    this$1.providerConfig[categoryName].forEach(function (paramName) {
+    this$1$1.providerConfig[categoryName].forEach(function (paramName) {
       var camelCaseParamName = camelCase(paramName);
-      var paramValue = isFunction(this$1.providerConfig[paramName]) ? this$1.providerConfig[paramName]() : this$1.providerConfig[camelCaseParamName];
+      var paramValue = isFunction(this$1$1.providerConfig[paramName]) ? this$1$1.providerConfig[paramName]() : this$1$1.providerConfig[camelCaseParamName];
 
       if (paramName === 'redirect_uri' && !paramValue) { return }
 
       if (paramName === 'state') {
-        var stateName = this$1.providerConfig.name + '_state';
-        paramValue = encodeURIComponent(this$1.storage.getItem(stateName));
+        var stateName = this$1$1.providerConfig.name + '_state';
+        paramValue = encodeURIComponent(this$1$1.storage.getItem(stateName));
       }
       if (paramName === 'scope' && Array.isArray(paramValue)) {
-        paramValue = paramValue.join(this$1.providerConfig.scopeDelimiter);
-        if (this$1.providerConfig.scopePrefix) {
-          paramValue = [this$1.providerConfig.scopePrefix, paramValue].join(this$1.providerConfig.scopeDelimiter);
+        paramValue = paramValue.join(this$1$1.providerConfig.scopeDelimiter);
+        if (this$1$1.providerConfig.scopePrefix) {
+          paramValue = [this$1$1.providerConfig.scopePrefix, paramValue].join(this$1$1.providerConfig.scopeDelimiter);
         }
       }
 
@@ -1293,10 +1268,10 @@ VueSocialauth.prototype.getToken = function getToken () {
  * @return {Promise}             Request promise
  */
 VueSocialauth.prototype.authenticate = function authenticate (provider, userData, requestOptions) {
-    var this$1 = this;
+    var this$1$1 = this;
 
   return new Promise$1(function (resolve, reject) {
-    var providerConfig = this$1.options.providers[provider];
+    var providerConfig = this$1$1.options.providers[provider];
     if (!providerConfig) {
       return reject(new Error('Unknown provider'))
     }
@@ -1304,14 +1279,13 @@ VueSocialauth.prototype.authenticate = function authenticate (provider, userData
     var providerInstance;
     switch (providerConfig.oauthType) {
       case '1.0':
-        providerInstance = new OAuth(this$1.$http, this$1.storage, providerConfig, this$1.options);
+        providerInstance = new OAuth(this$1$1.$http, this$1$1.storage, providerConfig, this$1$1.options);
         break
       case '2.0':
-        providerInstance = new OAuth2(this$1.$http, this$1.storage, providerConfig, this$1.options);
+        providerInstance = new OAuth2(this$1$1.$http, this$1$1.storage, providerConfig, this$1$1.options);
         break
       default:
         return reject(new Error('Invalid OAuth type'))
-        break
     }
 
     return providerInstance.init(userData).then(function (response) {
@@ -1327,6 +1301,8 @@ VueSocialauth.prototype.authenticate = function authenticate (provider, userData
  * @param {Object} options
  */
 function plugin(Vue, options) {
+  var obj;
+
   if (plugin.installed) {
     return
   }
@@ -1351,7 +1327,6 @@ function plugin(Vue, options) {
         return vueAuthInstance
       }
     }, obj ));
-  var obj;
 }
 
 /**
