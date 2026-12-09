@@ -30,10 +30,10 @@ check  [https://socialiteproviders.netlify.com/](https://socialiteproviders.netl
 composer require laravel/socialite
 
 ```
-## Next install vue-social-auth
+## Next install @diadal/vue-social-auth
 
 ```bash
-npm install vue-social-auth
+npm install @diadal/vue-social-auth
 ```
 
 ## Usage
@@ -41,7 +41,7 @@ npm install vue-social-auth
 import Vue from 'vue'
 import axios from 'axios';
 import VueAxios from 'vue-axios'
-import VueSocialauth from 'vue-social-auth'
+import VueSocialauth from '@diadal/vue-social-auth'
 
 Vue.use(VueAxios, axios)
 Vue.use(VueSocialauth, {
@@ -65,7 +65,7 @@ Vue.use(VueSocialauth, {
 
 ## ♻️ Usage with Nuxt.js
 
-Add `vue-social-auth/nuxt` to modules section of `nuxt.config.js`
+Add `@diadal/vue-social-auth/nuxt` to modules section of `nuxt.config.js`
 
 Module automatically add to $auth or property selected
 
@@ -73,7 +73,7 @@ Module automatically add to $auth or property selected
 {
   modules: [
     // Optionally passing options in module configuration
-    ['vue-social-auth/nuxt', { 
+    ['@diadal/vue-social-auth/nuxt', { 
       property: '$auth', // Optional property if the $auth property is being used by another module 
       providers: {
         github: {
