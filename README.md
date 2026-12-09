@@ -2,6 +2,8 @@
 
 **NOTE:** The new Version works better
 
+> 📘 **Laravel Migration Guide:** [https://zintrust.com/laravel-migration](https://zintrust.com/laravel-migration)
+
 ## ♻️ [Update Version Universal-Social-Auth](https://github.com/diadal/universal-social-auth)
 
 # Laravel vue-social-auth
