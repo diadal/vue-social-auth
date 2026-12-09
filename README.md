@@ -2,7 +2,7 @@
 
 **NOTE:** The new Version works better
 
-> 📘 **Laravel Migration Guide:** [https://zintrust.com/laravel-migration](https://zintrust.com/laravel-migration)
+> 📘 **Migrating a Laravel app to ZinTrust?** Read the [Laravel → ZinTrust migration guide](https://zintrust.com/laravel-migration) to learn how the [`@zintrust/laravel-to-zintrust`](https://www.npmjs.com/package/@zintrust/laravel-to-zintrust) MCP server analyzes a Laravel codebase and helps generate models, migrations, routes, controllers, jobs, and more in an existing ZinTrust app.
 
 ## ♻️ [Update Version Universal-Social-Auth](https://github.com/diadal/universal-social-auth)
 

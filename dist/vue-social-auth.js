@@ -1,5 +1,5 @@
 /*!
- * vue-social-auth v0.0.3
+ * vue-social-auth v0.0.4
  * https://github.com/diadal/vue-social-auth
  * Released under the MIT License.
  */
