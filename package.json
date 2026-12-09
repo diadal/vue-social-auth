@@ -1,6 +1,6 @@
 {
   "name": "@diadal/vue-social-auth",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "Social Authentication library for laravel with Vue.js (SPA)",
   "main": "dist/vue-social-auth.js",
   "module": "dist/vue-social-auth.es2017.js",
